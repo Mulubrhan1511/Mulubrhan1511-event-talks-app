@@ -1,0 +1,44 @@
+[
+  {
+    "title": "The Future of JavaScript",
+    "speakers": ["John Doe"],
+    "category": ["JavaScript", "Web Development"],
+    "duration": "1 hour",
+    "description": "A deep dive into the new features of ECMAScript 2025 and what they mean for the future of web development."
+  },
+  {
+    "title": "Building Scalable APIs with Node.js",
+    "speakers": ["Jane Smith"],
+    "category": ["Node.js", "APIs", "Backend"],
+    "duration": "1 hour",
+    "description": "Learn how to build robust and scalable APIs using Node.js, Express, and other modern tools."
+  },
+  {
+    "title": "CSS Grid and Flexbox: A Deep Dive",
+    "speakers": ["Peter Jones", "Mary Johnson"],
+    "category": ["CSS", "Frontend"],
+    "duration": "1 hour",
+    "description": "Master the art of layout with CSS Grid and Flexbox. This talk will cover advanced techniques and real-world examples."
+  },
+  {
+    "title": "Introduction to Machine Learning with TensorFlow.js",
+    "speakers": ["David Williams"],
+    "category": ["Machine Learning", "JavaScript"],
+    "duration": "1 hour",
+    "description": "Get started with machine learning in the browser with TensorFlow.js. No previous ML experience required."
+  },
+  {
+    "title": "The Power of Web Components",
+    "speakers": ["Susan Brown"],
+    "category": ["Web Components", "Frontend"],
+    "duration": "1 hour",
+    "description": "Learn how to build reusable and encapsulated components with the power of Web Components."
+  },
+  {
+    "title": "GraphQL vs. REST: A Comparative Analysis",
+    "speakers": ["Michael Miller"],
+    "category": ["APIs", "GraphQL", "REST"],
+    "duration": "1 hour",
+    "description": "A comprehensive comparison of GraphQL and REST, helping you choose the right tool for your next project."
+  }
+]

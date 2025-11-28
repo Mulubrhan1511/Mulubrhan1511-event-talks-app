@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Talks Today</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .search-container {
+      margin-bottom: 2rem;
+    }
+
+    #search-bar {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .talk {
+      background-color: #fff;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #333;
+    }
+
+    .talk h2 {
+      margin-top: 0;
+    }
+
+    .talk .details {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .talk .category {
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tech Talks Today</h1>
+    <p>A one-day event for tech enthusiasts</p>
+  </header>
+
+  <main>
+    <div class="search-container">
+      <input type="text" id="search-bar" placeholder="Search by category...">
+    </div>
+
+    <div id="schedule-container"></div>
+  </main>
+
+  <script>
+    const scheduleContainer = document.getElementById('schedule-container');
+    const searchBar = document.getElementById('search-bar');
+
+    const talks = [
+      {
+        "title": "The Future of JavaScript",
+        "speakers": ["John Doe"],
+        "category": ["JavaScript", "Web Development"],
+        "duration": "1 hour",
+        "description": "A deep dive into the new features of ECMAScript 2025 and what they mean for the future of web development."
+      },
+      {
+        "title": "Building Scalable APIs with Node.js",
+        "speakers": ["Jane Smith"],
+        "category": ["Node.js", "APIs", "Backend"],
+        "duration": "1 hour",
+        "description": "Learn how to build robust and scalable APIs using Node.js, Express, and other modern tools."
+      },
+      {
+        "title": "CSS Grid and Flexbox: A Deep Dive",
+        "speakers": ["Peter Jones", "Mary Johnson"],
+        "category": ["CSS", "Frontend"],
+        "duration": "1 hour",
+        "description": "Master the art of layout with CSS Grid and Flexbox. This talk will cover advanced techniques and real-world examples."
+      },
+      {
+        "title": "Introduction to Machine Learning with TensorFlow.js",
+        "speakers": ["David Williams"],
+        "category": ["Machine Learning", "JavaScript"],
+        "duration": "1 hour",
+        "description": "Get started with machine learning in the browser with TensorFlow.js. No previous ML experience required."
+      },
+      {
+        "title": "The Power of Web Components",
+        "speakers": ["Susan Brown"],
+        "category": ["Web Components", "Frontend"],
+        "duration": "1 hour",
+        "description": "Learn how to build reusable and encapsulated components with the power of Web Components."
+      },
+      {
+        "title": "GraphQL vs. REST: A Comparative Analysis",
+        "speakers": ["Michael Miller"],
+        "category": ["APIs", "GraphQL", "REST"],
+        "duration": "1 hour",
+        "description": "A comprehensive comparison of GraphQL and REST, helping you choose the right tool for your next project."
+      }
+    ];
+
+    function displayTalks(talksToDisplay) {
+      scheduleContainer.innerHTML = '';
+
+      let startTime = 10 * 60; // 10:00 AM in minutes
+
+      talksToDisplay.forEach((talk, index) => {
+        const talkElement = document.createElement('div');
+        talkElement.classList.add('talk');
+
+        const time = `${Math.floor(startTime / 60)}:${(startTime % 60).toString().padStart(2, '0')}`;
+
+        talkElement.innerHTML = `
+          <h2>${talk.title}</h2>
+          <div class="details">
+            <span>${talk.speakers.join(', ')}</span>
+            <span>${time}</span>
+          </div>
+          <p>${talk.description}</p>
+          <div class="category">
+            Category: ${talk.category.join(', ')}
+          </div>
+        `;
+
+        scheduleContainer.appendChild(talkElement);
+
+        startTime += 70; // 60 minutes talk + 10 minutes break
+
+        if (index === 2) { // Add lunch break after the 3rd talk
+          const lunchBreak = document.createElement('div');
+          lunchBreak.classList.add('talk');
+          lunchBreak.innerHTML = '<h2>Lunch Break</h2>';
+          scheduleContainer.appendChild(lunchBreak);
+          startTime += 60; // 1 hour lunch break
+        }
+      });
+    }
+
+    displayTalks(talks);
+
+    searchBar.addEventListener('keyup', (e) => {
+      const searchString = e.target.value.toLowerCase();
+      const filteredTalks = talks.filter(talk => {
+        return talk.category.some(category => category.toLowerCase().includes(searchString));
+      });
+      displayTalks(filteredTalks);
+    });
+  </script>
+</body>
+</html>
